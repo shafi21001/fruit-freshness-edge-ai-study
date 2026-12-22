@@ -1,0 +1,41 @@
+{
+  "notebook": "08_validation_fp32_int8_comparison.ipynb",
+  "status": "VALIDATION_COMPLETE_INT8_FAILURE_CONFIRMED",
+  "evaluation_partition": "validation",
+  "validation_images": 732,
+  "unique_validation_hashes": 732,
+  "fp32": {
+    "accuracy": 0.9057377049180327,
+    "macro_f1": 0.9181226945284862,
+    "artifact_sha256": "60ebf8c481d6260791cecbe4b04678b4f18b65a788e437f6e7eca43e94c158a5",
+    "artifact_hash_verified": true
+  },
+  "int8": {
+    "accuracy": 0.04371584699453552,
+    "macro_f1": 0.015532803592505084,
+    "predicted_classes_out_of_21": 7,
+    "artifact_sha256": "333f73e5ebef78e3bb8055c783f848e78b786694e268bdf336d76e7bce0e208d",
+    "artifact_hash_verified": true
+  },
+  "prediction_agreement": {
+    "matching_images": 35,
+    "total_images": 732,
+    "agreement_rate": 0.04781420765027322
+  },
+  "pt2e_vs_executorch_diagnostic": {
+    "sample_size": 5,
+    "matching_predictions": 3,
+    "status": "PRELIMINARY_DIAGNOSTIC_ONLY",
+    "root_cause_resolved": false
+  },
+  "calibration": {
+    "images": 630,
+    "partition": "train_only",
+    "validation_used_for_calibration": false,
+    "test_used_for_calibration": false
+  },
+  "test_partition_accessed": false,
+  "training_performed_in_notebook_08": false,
+  "int8_deployment_approved": false,
+  "conclusion": "INT8 validation performance is severely degraded relative to FP32. The quantization/export/runtime root cause remains unresolved. The INT8 artifact is not approved for deployment."
+}

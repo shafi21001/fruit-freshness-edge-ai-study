@@ -1,0 +1,17 @@
+# Deployment, PT2E quantization, and ExecuTorch export environment
+# Exact versions extracted from executed Colab outputs in:
+#   - notebooks/07_android_export_executorch_xnnpack.ipynb (cells [27]-[28])
+#   - notebooks/09_int8_quantization_failure_diagnosis.ipynb (cells [178], [182], [184])
+#
+# Installed with CPU wheels via:
+#   pip install --upgrade torch==2.15.0 torchao==0.18.0 executorch==1.6.0 \
+#     --index-url https://download.pytorch.org/whl/cpu \
+#     --extra-index-url https://pypi.org/simple
+#
+# Note: Colab preinstalls torchao==0.10.0, which fails PT2E imports
+# (cannot import 'Granularity' from torchao.quantization).
+# Note: Verified runtime versions were 1.6.0+cpu (executorch) and 0.18.0+cpu (torchao).
+
+torch==2.15.0
+torchao==0.18.0
+executorch==1.6.0

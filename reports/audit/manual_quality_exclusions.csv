@@ -1,0 +1,4 @@
+sha256,fruit,grade,relative_path,laplacian_variance,decision,reason
+661a79a6627e108d46d187625e5cc0ce2d29fe886c6427d0361761b72508375c,Burmese_grape,1st grade,Bangladeshi Fruit Grade classification/Fruit grade/Burmese_grape/1st grade/IMG_20230707_173729.jpg,5.435904,EXCLUDE,Manually confirmed significantly blurry during visual QC review
+85341f204e42a060f79f51b270a13dd4a7ca84c9354e80b705d7d4a5124540f3,Banana,3rd grade,Bangladeshi Fruit Grade classification/Fruit grade/Banana/3rd grade/20250418_193849.jpg,6.095318,EXCLUDE,Manually confirmed significantly blurry during visual QC review
+a87f4efbb384a26c484a205cf07017fdd86f618509685f1158e6623db75489c1,Burmese_grape,1st grade,Fruits Grade/Fruit grade/Burmese_grape/1st grade/IMG_20230707_173729.jpg,3.1895781105404324,EXCLUDE,Manually confirmed significantly blurry during visual QC review

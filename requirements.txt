@@ -1,22 +1,26 @@
+# Core baseline training & evaluation environment (pinned from reports/audit/baseline_evidence_manifest_v1.json)
+# Verified Colab runtime: Python 3.13.16, Linux x86_64, Tesla T4
+# Note: Baseline GPU run used +cu130 wheels (torch==2.14.1+cu130, torchvision==0.29.1+cu130).
+# For PT2E quantization and ExecuTorch export dependencies, see requirements-deploy.txt.
 
 # Core scientific computing
-numpy
-pandas
+numpy==2.4.6
+pandas==2.2.3
 scipy
-scikit-learn
+scikit-learn==1.6.1
 
 # Image processing
-Pillow
+Pillow==11.3.0
 opencv-python-headless
 imagehash
 
-# Deep learning
-torch
-torchvision
+# Deep learning (+cu130 wheel used on Colab GPU)
+torch==2.14.1
+torchvision==0.29.1
 timm
 
 # Evaluation and visualization
-matplotlib
+matplotlib==3.10.0
 seaborn
 tqdm
 PyYAML

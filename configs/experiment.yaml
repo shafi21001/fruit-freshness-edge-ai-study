@@ -1,8 +1,8 @@
 project:
   name: fruit-freshness-edge-ai-study
-  version: 0.3.0
+  version: 0.4.0
   task: multi-fruit-quality-classification
-  status: baseline_validation_xai_int8_export_completed
+  status: nb08_int8_validation_failure_confirmed_diagnosis_in_progress
 
 reproducibility:
   random_seed: 20261119
@@ -114,8 +114,30 @@ quantization:
   test_used_for_calibration: false
   converted_graph_nodes: 521
   quantization_related_nodes_inspected: 287
-  quantized_accuracy_evaluation: pending
-  fp32_int8_comparison: pending
+  quantized_accuracy_evaluation: completed_nb08_failure_confirmed
+  fp32_int8_comparison: completed_nb08_failure_confirmed
+  int8_deployment_approved: false
+  nb08_validation_comparison:
+    status: VALIDATION_COMPLETE_INT8_FAILURE_CONFIRMED
+    validation_images: 732
+    fp32_accuracy: 0.905738
+    fp32_macro_f1: 0.918123
+    int8_accuracy: 0.043716
+    int8_macro_f1: 0.015533
+    int8_predicted_classes_out_of_21: 7
+    prediction_agreement_count: 35
+    prediction_agreement_rate: 0.047814
+    int8_deployment_approved: false
+    test_partition_accessed: false
+    results_dir: reports/deployment/nb08_validation
+  nb09_failure_diagnosis:
+    status: preliminary_single_image_diagnostic_root_cause_unresolved
+    diagnostic_file: reports/deployment/diagnostics/pt2e_layerwise_diagnostic_20261129T193751Z.json
+    converted_model_training_flag: true
+    dropout_training_argument: false
+    comparable_blocks: 52
+    test_manifest_note: "NB09 cell [173] performed SHA-256 and file-size hashing only on test_manifest.csv (zero row reads or evaluation)"
+    test_split_accessed: false
 
 deployment:
   status: executorch_int8_export_and_runtime_smoke_test_completed
@@ -142,10 +164,10 @@ deployment:
   android_app_integration: pending
 
 evaluation:
-  status: baseline_validation_completed_int8_runtime_verified_test_pending
+  status: nb08_int8_failure_confirmed_diagnosis_in_progress_test_pending
   test_split_sealed: true
   test_split_accessed: false
-  fp32_int8_accuracy_comparison: pending
+  fp32_int8_accuracy_comparison: completed_nb08_failure_confirmed
   independent_test_evaluation: pending
   metrics:
     - accuracy

@@ -77,7 +77,6 @@ docs/_build/
 target/
 
 # Jupyter Notebook
-.ipynb_checkpoints
 
 # IPython
 profile_default/
@@ -251,6 +250,12 @@ data/processed/
 *.tflite
 *.onnx
 *.pb
+*.pt2
+*.pte
+
+# Raw array dumps (e.g., Grad-CAM heatmaps)
+*.npy
+*.npz
 
 # Training outputs
 runs/
@@ -263,7 +268,6 @@ lightning_logs/
 # EXPERIMENTAL OUTPUTS
 # ==========================================
 
-*.log
 *.tmp
 *.temp
 
@@ -271,7 +275,6 @@ lightning_logs/
 # SECRETS AND CREDENTIALS
 # ==========================================
 
-.env
 .env.*
 !.env.example
 

@@ -1,0 +1,162 @@
+{
+  "manifest_created_utc": "2026-11-24T13:51:55.417012+00:00",
+  "experiment_id": "baseline_mobilenetv3_small",
+  "script_version": "v3",
+  "purpose": "Baseline training reproducibility and artifact integrity record",
+  "test_split_accessed": false,
+  "environment": {
+    "python_version": "3.13.16 (main, Oct  1 2026, 15:40:24) [GCC 13.3.0]",
+    "platform": "Linux-6.6.159+-x86_64-with-glibc2.39",
+    "pytorch_version": "2.14.1+cu130",
+    "torchvision_version": "0.29.1+cu130",
+    "packages": {
+      "torch": "2.14.1+cu130",
+      "torchvision": "0.29.1+cu130",
+      "numpy": "2.4.6",
+      "pandas": "2.2.3",
+      "scikit-learn": "1.6.1",
+      "Pillow": "11.3.0",
+      "matplotlib": "3.10.0"
+    },
+    "gpu": {
+      "cuda_available": true,
+      "torch_cuda_version": "13.0",
+      "device_count": 1,
+      "devices": [
+        {
+          "index": 0,
+          "name": "Tesla T4",
+          "total_memory_bytes": 15637086208
+        }
+      ]
+    }
+  },
+  "artifacts": [
+    {
+      "relative_path": "train_baseline_v3.py",
+      "size_bytes": 26214,
+      "sha256": "1eb5e112cc0983955295e8d6c90a4f0d3a8ebac64ebe087b976f58bf3cd70482"
+    },
+    {
+      "relative_path": "resolved_training_config_v1.json",
+      "size_bytes": 3015,
+      "sha256": "8ac85cd65667fa4e8d06447a455c08d28ec8ebb6ae8b02334a8506f066850ae3"
+    },
+    {
+      "relative_path": "experiment_config.json",
+      "size_bytes": 1454,
+      "sha256": "fefcf624b88e53b334cb7ccecf07fa4b99231a89000bc68cd265bc75889ce10f"
+    },
+    {
+      "relative_path": "class_to_index.json",
+      "size_bytes": 562,
+      "sha256": "11584a7b264df4f40bc4b8151ff9ef2b6f810b9ab5745812759d4a50dd66a067"
+    },
+    {
+      "relative_path": "unique_train_manifest.csv",
+      "size_bytes": 2175760,
+      "sha256": "4e9a8978e82bf8f5c7a7b7b8f1a42c3e0ac897b32e43b8e41a2d037df201cadd"
+    },
+    {
+      "relative_path": "unique_validation_manifest.csv",
+      "size_bytes": 472173,
+      "sha256": "97840bff9a19b4c8446f3ccd085f144392518437e5d99c3db52ca48f7eb48035"
+    },
+    {
+      "relative_path": "checkpoints/best_validation_macro_f1.pt",
+      "size_bytes": 6292607,
+      "sha256": "327f216c7b5f911508a38abd34a30eae612cdc426c2828941cee9b2018f110cc"
+    },
+    {
+      "relative_path": "checkpoints/latest_checkpoint.pt",
+      "size_bytes": 18774425,
+      "sha256": "4edcbf7b42288f4edee97ced18fb50671c18906005dc32bd5bbc671eea9c0e86"
+    },
+    {
+      "relative_path": "logs/training_metrics.csv",
+      "size_bytes": 3415,
+      "sha256": "6dbf24babd6a426be47623e9a4d2f1264f02525afde9b9a15a8b6b020910e5ba"
+    },
+    {
+      "relative_path": "logs/per_class_metrics.csv",
+      "size_bytes": 20015,
+      "sha256": "5eac1918c2dc01facad886226b051113ffdf33c28ebf93822accbfc403847bf2"
+    },
+    {
+      "relative_path": "run_status_v3.json",
+      "size_bytes": 465,
+      "sha256": "3aae099e60815c85af378b96bef85ca50fe5dcae8bbd8f2c2e74c80ca9f32bdb"
+    },
+    {
+      "relative_path": "logs/validation_confusion_matrices/validation_confusion_matrix_epoch_01.csv",
+      "size_bytes": 1678,
+      "sha256": "422ba1ebd39eed47559bcd0b56a42c8f5d2d84c98090008f813cacb203145a52"
+    },
+    {
+      "relative_path": "logs/validation_confusion_matrices/validation_confusion_matrix_epoch_02.csv",
+      "size_bytes": 1680,
+      "sha256": "241d9ea5dca4e81455e205f68677024e229cf4e43bc44419bc66c931e63f60e2"
+    },
+    {
+      "relative_path": "logs/validation_confusion_matrices/validation_confusion_matrix_epoch_03.csv",
+      "size_bytes": 1677,
+      "sha256": "3d5f66cb4ce78977326d546fd1ffa59536fa2497313735be9bafa6099e9c0659"
+    },
+    {
+      "relative_path": "logs/validation_confusion_matrices/validation_confusion_matrix_epoch_04.csv",
+      "size_bytes": 1677,
+      "sha256": "47264fc1900f022e4ca33cfdb1e0e0238d9b767905c35a47917cb4adcff36c14"
+    },
+    {
+      "relative_path": "logs/validation_confusion_matrices/validation_confusion_matrix_epoch_05.csv",
+      "size_bytes": 1678,
+      "sha256": "a98b29b92478fb0cd70c57a2282a0df41f863720a889e65ce0b3b0e4c9d79259"
+    },
+    {
+      "relative_path": "logs/validation_confusion_matrices/validation_confusion_matrix_epoch_06.csv",
+      "size_bytes": 1677,
+      "sha256": "20884fd67576e2c706931a6886cebc93d3f6eb972d3b5868b775b4934b944b31"
+    },
+    {
+      "relative_path": "logs/validation_confusion_matrices/validation_confusion_matrix_epoch_07.csv",
+      "size_bytes": 1678,
+      "sha256": "0958b595ef9f533751d805db26580d09160caead4a8c6fc143c60738b9c288e1"
+    },
+    {
+      "relative_path": "logs/validation_confusion_matrices/validation_confusion_matrix_epoch_08.csv",
+      "size_bytes": 1677,
+      "sha256": "fe9b3d745a44e52727029cf8721a74fc97cbc2d82e6319f28793f6a50949c789"
+    },
+    {
+      "relative_path": "logs/validation_confusion_matrices/validation_confusion_matrix_epoch_09.csv",
+      "size_bytes": 1677,
+      "sha256": "4d30bd16aa8b0ad26bce743bcfa404c56ed8eb7da691fe395d023a95ccd5b628"
+    },
+    {
+      "relative_path": "logs/validation_confusion_matrices/validation_confusion_matrix_epoch_10.csv",
+      "size_bytes": 1677,
+      "sha256": "bdee2dff837dc1f09d009e63cbbd845a5974c4ed2871974fecf0398e59dbfa2f"
+    },
+    {
+      "relative_path": "logs/validation_confusion_matrices/validation_confusion_matrix_epoch_11.csv",
+      "size_bytes": 1677,
+      "sha256": "bb7ce10bbbfeba5024ade51d10a727c7cc8dbaf9828c9cb392cdd4a9ab92fb38"
+    },
+    {
+      "relative_path": "logs/validation_confusion_matrices/validation_confusion_matrix_epoch_12.csv",
+      "size_bytes": 1678,
+      "sha256": "605e6b6eea38e252b68557092a05bd0e388fc62981c81d369cb7f4fa93480d6e"
+    },
+    {
+      "relative_path": "logs/validation_confusion_matrices/validation_confusion_matrix_epoch_13.csv",
+      "size_bytes": 1676,
+      "sha256": "cf8d7850dc621d20cb2c3fd42cda528ab9ed3f5206176bcde80ed8fed43251b3"
+    },
+    {
+      "relative_path": "logs/validation_confusion_matrices/validation_confusion_matrix_epoch_14.csv",
+      "size_bytes": 1677,
+      "sha256": "9f2e2f235b917fc9cbcb83ec51b46933340efe9bca7d6a942b7011590a158e58"
+    }
+  ],
+  "missing_expected_files": []
+}

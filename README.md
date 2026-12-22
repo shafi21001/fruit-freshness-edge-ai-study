@@ -29,7 +29,8 @@ The study prioritizes dataset integrity, reproducible evaluation, lightweight mo
 | ExecuTorch/XNNPACK export | Completed |
 | INT8 runtime smoke test | Completed |
 | Artifact integrity and size audit | Completed |
-| FP32 versus INT8 accuracy comparison | Pending |
+| FP32 versus INT8 accuracy comparison | Completed (NB08: INT8 failure confirmed; **not approved for deployment**) |
+| INT8 quantization failure diagnosis | In progress (NB09 preliminary diagnostic saved; root cause unresolved) |
 | Sealed test evaluation | Pending |
 | Android physical-device benchmarking | Pending |
 | Android application integration | Pending |
@@ -41,7 +42,7 @@ The study prioritizes dataset integrity, reproducible evaluation, lightweight mo
 
 **Export file-size reduction relative to FP32:** 77.75%
 
-These deployment results represent successful export and runtime execution verification only. Accuracy and real-device performance claims remain pending.
+These deployment results represent successful export and runtime execution verification only. **NB08 subsequently confirmed severe INT8 validation degradation** (accuracy `4.37%` / Macro-F1 `1.55%` vs FP32 `90.57%` / `91.81%`, agreement `35 / 732` = `4.78%`). The INT8 artifact is **not approved for deployment**, and real-device performance claims remain pending.
 
 ## Fruit Categories
 
@@ -84,7 +85,7 @@ Dataset processing and integrity procedures included:
 
 The dataset partition is frozen. The test partition is reserved for final evaluation and has not been accessed during baseline training or validation analysis.
 
-Detailed split manifests and audit evidence are retained in the research storage.
+Detailed split manifests and audit evidence are synced in [reports/audit/](reports/audit/) (authoritative manifest: `final_record_split_manifest_v2.csv`; see `reports/audit/README.md` for filtering rules and legacy v1 caveats).
 
 ## Dataset Split
 
@@ -216,9 +217,31 @@ The output tensor had shape `(1, 21)` and contained finite values.
 
 This verifies basic artifact loading and inference execution. It does not constitute an accuracy evaluation or physical-device benchmark.
 
+### Matched FP32 vs INT8 Validation Comparison (NB08)
+
+Saved artifacts in [reports/deployment/nb08_validation/](reports/deployment/nb08_validation/) (`evaluation_summary_v1.json`, `notebook08_completion_record_v1.json`, confusion matrices, and per-image predictions) record matched validation on all 732 unique validation images (`test_partition_accessed: false`):
+
+| Metric | FP32 (`.pt2`) | INT8 (`.pte`) | INT8 − FP32 |
+|---|---:|---:|---:|
+| Accuracy | 0.905738 | 0.043716 | -0.862022 |
+| Macro Precision | 0.924336 | 0.031021 | -0.893316 |
+| Macro Recall | 0.918462 | 0.075241 | -0.843222 |
+| Macro F1 | 0.918123 | 0.015533 | -0.902590 |
+| Weighted F1 | 0.904345 | 0.010172 | -0.894173 |
+
+- Prediction agreement: `35 / 732` (`4.78%`; `697` disagreements)
+- INT8 predicted classes: `7 / 21`
+- Status: `VALIDATION_COMPLETE_INT8_FAILURE_CONFIRMED` — `int8_deployment_approved: false`
+
+### Preliminary Quantization Failure Diagnosis (NB09)
+
+A preliminary single-image PT2E layerwise diagnostic (`reports/deployment/diagnostics/pt2e_layerwise_diagnostic_20261129T193751Z.json`, 52 comparable blocks) notably recorded `converted_model_training_flag: true` (`dropout_training_argument: false`) and early-layer cosine similarity dropping to `0.3628` at `conv2d_4`. Root cause remains unresolved pending NB10.
+
+NB09 cell `[173]` performed SHA-256 and file-size hashing only on `test_manifest.csv` for integrity checks; zero test rows were read or evaluated (`test_split_accessed: false`).
+
 ### Deployment Status
 
-The INT8 ExecuTorch export and runtime smoke test are completed. Quantized accuracy comparison, final held-out test evaluation, physical Android benchmarking, and application integration remain pending.
+The INT8 ExecuTorch export and runtime smoke test completed, **but NB08 confirmed catastrophic INT8 validation accuracy failure** (`int8_deployment_approved: false`). Root-cause diagnosis, corrected INT8 re-export, final held-out test evaluation, physical Android benchmarking, and application integration remain pending.
 
 ## Experiment Integrity
 
@@ -235,18 +258,17 @@ This confirms that the fingerprinted artifacts matched the evidence manifest at 
 
 ## Planned and Pending Work
 
-1. Quantized-model validation analysis
-2. Matched FP32 versus INT8 comparison using consistent preprocessing and evaluation metrics
-3. Quantization accuracy degradation analysis
-4. Per-class performance comparison
-5. Final evaluation protocol review before opening the sealed test partition
-6. Final independent test-set evaluation
-7. Physical Android-device latency benchmarking
-8. Peak memory and energy measurements where feasible
-9. Android application integration
-10. Quantitative explainability faithfulness and consistency analysis
-11. Comparison with an additional explainability method
-12. Final research reporting and artifact documentation
+1. Resolve INT8 quantization/export accuracy collapse diagnosed preliminarily in NB09 (`converted_model_training_flag: true`, `conv2d_4` divergence)
+2. Re-export verified INT8 artifact and repeat matched FP32 versus INT8 validation comparison
+3. Quantization accuracy degradation and per-class comparison on corrected artifact
+4. Final evaluation protocol review before opening the sealed test partition
+5. Final independent test-set evaluation
+6. Physical Android-device latency benchmarking
+7. Peak memory and energy measurements where feasible
+8. Android application integration
+9. Quantitative explainability faithfulness and consistency analysis
+10. Comparison with an additional explainability method
+11. Final research reporting and artifact documentation
 
 The held-out test partition remains sealed and has not been accessed.
 

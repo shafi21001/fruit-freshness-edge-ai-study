@@ -1,0 +1,750 @@
+{
+  "record_type": "PT2E_layerwise_diagnostic",
+  "created_utc": "2026-11-29T19:37:51.281018+00:00",
+  "status": "preliminary_single_image_comparison",
+  "sample_count": 1,
+  "sample_sha256": "3d8522b532808676afab5a21758d7b662ec187dfdad52e2c63ebc34f5f288538",
+  "fp32_export_sha256": "60ebf8c481d6260791cecbe4b04678b4f18b65a788e437f6e7eca43e94c158a5",
+  "converted_model_training_flag": true,
+  "dropout_training_argument": false,
+  "fp32_graph_node_count": 370,
+  "converted_graph_node_count": 521,
+  "comparable_blocks": 52,
+  "comparison_method": "FP32 convolution or convolution-plus-BatchNorm reference compared with converted convolution node. Correspondence requires further verification.",
+  "results": [
+    {
+      "converted_node": "conv2d",
+      "fp32_reference_node": "batch_norm",
+      "fp32_reference_includes_batch_norm": true,
+      "tensor_shape": [
+        1,
+        16,
+        112,
+        112
+      ],
+      "mean_absolute_error": 0.7532256245613098,
+      "max_absolute_error": 59.485774993896484,
+      "cosine_similarity": 0.8288376927375793
+    },
+    {
+      "converted_node": "conv2d_1",
+      "fp32_reference_node": "batch_norm_1",
+      "fp32_reference_includes_batch_norm": true,
+      "tensor_shape": [
+        1,
+        16,
+        56,
+        56
+      ],
+      "mean_absolute_error": 0.40692147612571716,
+      "max_absolute_error": 4.688241004943848,
+      "cosine_similarity": 0.9313578605651855
+    },
+    {
+      "converted_node": "conv2d_2",
+      "fp32_reference_node": "conv2d_2",
+      "fp32_reference_includes_batch_norm": false,
+      "tensor_shape": [
+        1,
+        8,
+        1,
+        1
+      ],
+      "mean_absolute_error": 0.0003331872576382011,
+      "max_absolute_error": 0.002665311098098755,
+      "cosine_similarity": 1.0
+    },
+    {
+      "converted_node": "conv2d_3",
+      "fp32_reference_node": "conv2d_3",
+      "fp32_reference_includes_batch_norm": false,
+      "tensor_shape": [
+        1,
+        16,
+        1,
+        1
+      ],
+      "mean_absolute_error": 0.0,
+      "max_absolute_error": 0.0,
+      "cosine_similarity": 0.9999998807907104
+    },
+    {
+      "converted_node": "conv2d_4",
+      "fp32_reference_node": "batch_norm_2",
+      "fp32_reference_includes_batch_norm": true,
+      "tensor_shape": [
+        1,
+        16,
+        56,
+        56
+      ],
+      "mean_absolute_error": 1.2550849914550781,
+      "max_absolute_error": 13.708928108215332,
+      "cosine_similarity": 0.36281460523605347
+    },
+    {
+      "converted_node": "conv2d_5",
+      "fp32_reference_node": "batch_norm_3",
+      "fp32_reference_includes_batch_norm": true,
+      "tensor_shape": [
+        1,
+        72,
+        56,
+        56
+      ],
+      "mean_absolute_error": 0.39149338006973267,
+      "max_absolute_error": 13.725234031677246,
+      "cosine_similarity": 0.6427899599075317
+    },
+    {
+      "converted_node": "conv2d_6",
+      "fp32_reference_node": "batch_norm_4",
+      "fp32_reference_includes_batch_norm": true,
+      "tensor_shape": [
+        1,
+        72,
+        28,
+        28
+      ],
+      "mean_absolute_error": 0.2924802005290985,
+      "max_absolute_error": 7.889157772064209,
+      "cosine_similarity": 0.7275614738464355
+    },
+    {
+      "converted_node": "conv2d_7",
+      "fp32_reference_node": "batch_norm_5",
+      "fp32_reference_includes_batch_norm": true,
+      "tensor_shape": [
+        1,
+        24,
+        28,
+        28
+      ],
+      "mean_absolute_error": 1.600644826889038,
+      "max_absolute_error": 7.165814399719238,
+      "cosine_similarity": 0.2631126940250397
+    },
+    {
+      "converted_node": "conv2d_8",
+      "fp32_reference_node": "batch_norm_6",
+      "fp32_reference_includes_batch_norm": true,
+      "tensor_shape": [
+        1,
+        88,
+        28,
+        28
+      ],
+      "mean_absolute_error": 0.26790234446525574,
+      "max_absolute_error": 4.189938545227051,
+      "cosine_similarity": 0.716701328754425
+    },
+    {
+      "converted_node": "conv2d_9",
+      "fp32_reference_node": "batch_norm_7",
+      "fp32_reference_includes_batch_norm": true,
+      "tensor_shape": [
+        1,
+        88,
+        28,
+        28
+      ],
+      "mean_absolute_error": 0.20344233512878418,
+      "max_absolute_error": 6.632313251495361,
+      "cosine_similarity": 0.769530177116394
+    },
+    {
+      "converted_node": "conv2d_10",
+      "fp32_reference_node": "batch_norm_8",
+      "fp32_reference_includes_batch_norm": true,
+      "tensor_shape": [
+        1,
+        24,
+        28,
+        28
+      ],
+      "mean_absolute_error": 1.311676263809204,
+      "max_absolute_error": 14.649506568908691,
+      "cosine_similarity": 0.10829015076160431
+    },
+    {
+      "converted_node": "conv2d_11",
+      "fp32_reference_node": "batch_norm_9",
+      "fp32_reference_includes_batch_norm": true,
+      "tensor_shape": [
+        1,
+        96,
+        28,
+        28
+      ],
+      "mean_absolute_error": 1.2019575834274292,
+      "max_absolute_error": 15.26007080078125,
+      "cosine_similarity": 0.3350549340248108
+    },
+    {
+      "converted_node": "conv2d_12",
+      "fp32_reference_node": "batch_norm_10",
+      "fp32_reference_includes_batch_norm": true,
+      "tensor_shape": [
+        1,
+        96,
+        14,
+        14
+      ],
+      "mean_absolute_error": 1.237451195716858,
+      "max_absolute_error": 16.718826293945312,
+      "cosine_similarity": 0.6464523077011108
+    },
+    {
+      "converted_node": "conv2d_13",
+      "fp32_reference_node": "conv2d_13",
+      "fp32_reference_includes_batch_norm": false,
+      "tensor_shape": [
+        1,
+        24,
+        1,
+        1
+      ],
+      "mean_absolute_error": 0.09630238264799118,
+      "max_absolute_error": 2.3112478256225586,
+      "cosine_similarity": 1.0
+    },
+    {
+      "converted_node": "conv2d_14",
+      "fp32_reference_node": "conv2d_14",
+      "fp32_reference_includes_batch_norm": false,
+      "tensor_shape": [
+        1,
+        96,
+        1,
+        1
+      ],
+      "mean_absolute_error": 0.0,
+      "max_absolute_error": 0.0,
+      "cosine_similarity": 0.9999999403953552
+    },
+    {
+      "converted_node": "conv2d_15",
+      "fp32_reference_node": "batch_norm_11",
+      "fp32_reference_includes_batch_norm": true,
+      "tensor_shape": [
+        1,
+        40,
+        14,
+        14
+      ],
+      "mean_absolute_error": 1.4909306764602661,
+      "max_absolute_error": 7.345322132110596,
+      "cosine_similarity": 0.10438644140958786
+    },
+    {
+      "converted_node": "conv2d_16",
+      "fp32_reference_node": "batch_norm_12",
+      "fp32_reference_includes_batch_norm": true,
+      "tensor_shape": [
+        1,
+        240,
+        14,
+        14
+      ],
+      "mean_absolute_error": 0.8809186816215515,
+      "max_absolute_error": 12.639459609985352,
+      "cosine_similarity": 0.22206352651119232
+    },
+    {
+      "converted_node": "conv2d_17",
+      "fp32_reference_node": "batch_norm_13",
+      "fp32_reference_includes_batch_norm": true,
+      "tensor_shape": [
+        1,
+        240,
+        14,
+        14
+      ],
+      "mean_absolute_error": 1.3609542846679688,
+      "max_absolute_error": 20.104448318481445,
+      "cosine_similarity": 0.07967865467071533
+    },
+    {
+      "converted_node": "conv2d_18",
+      "fp32_reference_node": "conv2d_18",
+      "fp32_reference_includes_batch_norm": false,
+      "tensor_shape": [
+        1,
+        64,
+        1,
+        1
+      ],
+      "mean_absolute_error": 2.0010766983032227,
+      "max_absolute_error": 5.701810836791992,
+      "cosine_similarity": 0.10843705385923386
+    },
+    {
+      "converted_node": "conv2d_19",
+      "fp32_reference_node": "conv2d_19",
+      "fp32_reference_includes_batch_norm": false,
+      "tensor_shape": [
+        1,
+        240,
+        1,
+        1
+      ],
+      "mean_absolute_error": 1.2190756797790527,
+      "max_absolute_error": 4.877237796783447,
+      "cosine_similarity": 0.8466372489929199
+    },
+    {
+      "converted_node": "conv2d_20",
+      "fp32_reference_node": "batch_norm_14",
+      "fp32_reference_includes_batch_norm": true,
+      "tensor_shape": [
+        1,
+        40,
+        14,
+        14
+      ],
+      "mean_absolute_error": 1.376081943511963,
+      "max_absolute_error": 6.8191633224487305,
+      "cosine_similarity": 0.028229165822267532
+    },
+    {
+      "converted_node": "conv2d_21",
+      "fp32_reference_node": "batch_norm_15",
+      "fp32_reference_includes_batch_norm": true,
+      "tensor_shape": [
+        1,
+        240,
+        14,
+        14
+      ],
+      "mean_absolute_error": 0.7260518074035645,
+      "max_absolute_error": 11.467081069946289,
+      "cosine_similarity": 0.2986646890640259
+    },
+    {
+      "converted_node": "conv2d_22",
+      "fp32_reference_node": "batch_norm_16",
+      "fp32_reference_includes_batch_norm": true,
+      "tensor_shape": [
+        1,
+        240,
+        14,
+        14
+      ],
+      "mean_absolute_error": 1.0999304056167603,
+      "max_absolute_error": 9.105171203613281,
+      "cosine_similarity": 0.1872853934764862
+    },
+    {
+      "converted_node": "conv2d_23",
+      "fp32_reference_node": "conv2d_23",
+      "fp32_reference_includes_batch_norm": false,
+      "tensor_shape": [
+        1,
+        64,
+        1,
+        1
+      ],
+      "mean_absolute_error": 0.8067072629928589,
+      "max_absolute_error": 4.223648548126221,
+      "cosine_similarity": 0.5524995923042297
+    },
+    {
+      "converted_node": "conv2d_24",
+      "fp32_reference_node": "conv2d_24",
+      "fp32_reference_includes_batch_norm": false,
+      "tensor_shape": [
+        1,
+        240,
+        1,
+        1
+      ],
+      "mean_absolute_error": 0.5515995025634766,
+      "max_absolute_error": 3.3535702228546143,
+      "cosine_similarity": 0.9320808053016663
+    },
+    {
+      "converted_node": "conv2d_25",
+      "fp32_reference_node": "batch_norm_17",
+      "fp32_reference_includes_batch_norm": true,
+      "tensor_shape": [
+        1,
+        40,
+        14,
+        14
+      ],
+      "mean_absolute_error": 1.7459475994110107,
+      "max_absolute_error": 8.491418838500977,
+      "cosine_similarity": 0.11941656470298767
+    },
+    {
+      "converted_node": "conv2d_26",
+      "fp32_reference_node": "batch_norm_18",
+      "fp32_reference_includes_batch_norm": true,
+      "tensor_shape": [
+        1,
+        120,
+        14,
+        14
+      ],
+      "mean_absolute_error": 1.1701924800872803,
+      "max_absolute_error": 13.902706146240234,
+      "cosine_similarity": 0.0677771270275116
+    },
+    {
+      "converted_node": "conv2d_27",
+      "fp32_reference_node": "batch_norm_19",
+      "fp32_reference_includes_batch_norm": true,
+      "tensor_shape": [
+        1,
+        120,
+        14,
+        14
+      ],
+      "mean_absolute_error": 0.9314931631088257,
+      "max_absolute_error": 11.052021026611328,
+      "cosine_similarity": 0.36630696058273315
+    },
+    {
+      "converted_node": "conv2d_28",
+      "fp32_reference_node": "conv2d_28",
+      "fp32_reference_includes_batch_norm": false,
+      "tensor_shape": [
+        1,
+        32,
+        1,
+        1
+      ],
+      "mean_absolute_error": 0.28969722986221313,
+      "max_absolute_error": 2.341792106628418,
+      "cosine_similarity": 0.8162859678268433
+    },
+    {
+      "converted_node": "conv2d_29",
+      "fp32_reference_node": "conv2d_29",
+      "fp32_reference_includes_batch_norm": false,
+      "tensor_shape": [
+        1,
+        120,
+        1,
+        1
+      ],
+      "mean_absolute_error": 0.3971482515335083,
+      "max_absolute_error": 2.8297228813171387,
+      "cosine_similarity": 0.9804056882858276
+    },
+    {
+      "converted_node": "conv2d_30",
+      "fp32_reference_node": "batch_norm_20",
+      "fp32_reference_includes_batch_norm": true,
+      "tensor_shape": [
+        1,
+        48,
+        14,
+        14
+      ],
+      "mean_absolute_error": 0.902587354183197,
+      "max_absolute_error": 5.087097644805908,
+      "cosine_similarity": 0.16138438880443573
+    },
+    {
+      "converted_node": "conv2d_31",
+      "fp32_reference_node": "batch_norm_21",
+      "fp32_reference_includes_batch_norm": true,
+      "tensor_shape": [
+        1,
+        144,
+        14,
+        14
+      ],
+      "mean_absolute_error": 0.4238254725933075,
+      "max_absolute_error": 8.004130363464355,
+      "cosine_similarity": 0.3079391419887543
+    },
+    {
+      "converted_node": "conv2d_32",
+      "fp32_reference_node": "batch_norm_22",
+      "fp32_reference_includes_batch_norm": true,
+      "tensor_shape": [
+        1,
+        144,
+        14,
+        14
+      ],
+      "mean_absolute_error": 0.7871090769767761,
+      "max_absolute_error": 10.011255264282227,
+      "cosine_similarity": 0.2952081561088562
+    },
+    {
+      "converted_node": "conv2d_33",
+      "fp32_reference_node": "conv2d_33",
+      "fp32_reference_includes_batch_norm": false,
+      "tensor_shape": [
+        1,
+        40,
+        1,
+        1
+      ],
+      "mean_absolute_error": 0.540108323097229,
+      "max_absolute_error": 1.9393478631973267,
+      "cosine_similarity": 0.6886714100837708
+    },
+    {
+      "converted_node": "conv2d_34",
+      "fp32_reference_node": "conv2d_34",
+      "fp32_reference_includes_batch_norm": false,
+      "tensor_shape": [
+        1,
+        144,
+        1,
+        1
+      ],
+      "mean_absolute_error": 0.38308751583099365,
+      "max_absolute_error": 2.3508434295654297,
+      "cosine_similarity": 0.9768049120903015
+    },
+    {
+      "converted_node": "conv2d_35",
+      "fp32_reference_node": "batch_norm_23",
+      "fp32_reference_includes_batch_norm": true,
+      "tensor_shape": [
+        1,
+        48,
+        14,
+        14
+      ],
+      "mean_absolute_error": 0.8897738456726074,
+      "max_absolute_error": 5.242738723754883,
+      "cosine_similarity": 0.1434706151485443
+    },
+    {
+      "converted_node": "conv2d_36",
+      "fp32_reference_node": "batch_norm_24",
+      "fp32_reference_includes_batch_norm": true,
+      "tensor_shape": [
+        1,
+        288,
+        14,
+        14
+      ],
+      "mean_absolute_error": 0.9996508359909058,
+      "max_absolute_error": 9.0797700881958,
+      "cosine_similarity": 0.4052956998348236
+    },
+    {
+      "converted_node": "conv2d_37",
+      "fp32_reference_node": "batch_norm_25",
+      "fp32_reference_includes_batch_norm": true,
+      "tensor_shape": [
+        1,
+        288,
+        7,
+        7
+      ],
+      "mean_absolute_error": 0.654158353805542,
+      "max_absolute_error": 7.978767395019531,
+      "cosine_similarity": 0.303965300321579
+    },
+    {
+      "converted_node": "conv2d_38",
+      "fp32_reference_node": "conv2d_38",
+      "fp32_reference_includes_batch_norm": false,
+      "tensor_shape": [
+        1,
+        72,
+        1,
+        1
+      ],
+      "mean_absolute_error": 0.7586445808410645,
+      "max_absolute_error": 2.628324031829834,
+      "cosine_similarity": 0.46377477049827576
+    },
+    {
+      "converted_node": "conv2d_39",
+      "fp32_reference_node": "conv2d_39",
+      "fp32_reference_includes_batch_norm": false,
+      "tensor_shape": [
+        1,
+        288,
+        1,
+        1
+      ],
+      "mean_absolute_error": 0.5248282551765442,
+      "max_absolute_error": 2.326139450073242,
+      "cosine_similarity": 0.9165270924568176
+    },
+    {
+      "converted_node": "conv2d_40",
+      "fp32_reference_node": "batch_norm_26",
+      "fp32_reference_includes_batch_norm": true,
+      "tensor_shape": [
+        1,
+        96,
+        7,
+        7
+      ],
+      "mean_absolute_error": 0.5429826974868774,
+      "max_absolute_error": 3.6760590076446533,
+      "cosine_similarity": 0.10377511382102966
+    },
+    {
+      "converted_node": "conv2d_41",
+      "fp32_reference_node": "batch_norm_27",
+      "fp32_reference_includes_batch_norm": true,
+      "tensor_shape": [
+        1,
+        576,
+        7,
+        7
+      ],
+      "mean_absolute_error": 0.40256819128990173,
+      "max_absolute_error": 8.736385345458984,
+      "cosine_similarity": 0.3077138662338257
+    },
+    {
+      "converted_node": "conv2d_42",
+      "fp32_reference_node": "batch_norm_28",
+      "fp32_reference_includes_batch_norm": true,
+      "tensor_shape": [
+        1,
+        576,
+        7,
+        7
+      ],
+      "mean_absolute_error": 0.7831346392631531,
+      "max_absolute_error": 10.137238502502441,
+      "cosine_similarity": 0.15429966151714325
+    },
+    {
+      "converted_node": "conv2d_43",
+      "fp32_reference_node": "conv2d_43",
+      "fp32_reference_includes_batch_norm": false,
+      "tensor_shape": [
+        1,
+        144,
+        1,
+        1
+      ],
+      "mean_absolute_error": 0.6534770727157593,
+      "max_absolute_error": 3.1286489963531494,
+      "cosine_similarity": 0.5397155284881592
+    },
+    {
+      "converted_node": "conv2d_44",
+      "fp32_reference_node": "conv2d_44",
+      "fp32_reference_includes_batch_norm": false,
+      "tensor_shape": [
+        1,
+        576,
+        1,
+        1
+      ],
+      "mean_absolute_error": 0.4677334427833557,
+      "max_absolute_error": 2.9422857761383057,
+      "cosine_similarity": 0.9696046113967896
+    },
+    {
+      "converted_node": "conv2d_45",
+      "fp32_reference_node": "batch_norm_29",
+      "fp32_reference_includes_batch_norm": true,
+      "tensor_shape": [
+        1,
+        96,
+        7,
+        7
+      ],
+      "mean_absolute_error": 0.6820875406265259,
+      "max_absolute_error": 5.341980934143066,
+      "cosine_similarity": 0.012571700848639011
+    },
+    {
+      "converted_node": "conv2d_46",
+      "fp32_reference_node": "batch_norm_30",
+      "fp32_reference_includes_batch_norm": true,
+      "tensor_shape": [
+        1,
+        576,
+        7,
+        7
+      ],
+      "mean_absolute_error": 0.6058298349380493,
+      "max_absolute_error": 5.8802714347839355,
+      "cosine_similarity": 0.4564858078956604
+    },
+    {
+      "converted_node": "conv2d_47",
+      "fp32_reference_node": "batch_norm_31",
+      "fp32_reference_includes_batch_norm": true,
+      "tensor_shape": [
+        1,
+        576,
+        7,
+        7
+      ],
+      "mean_absolute_error": 0.7653091549873352,
+      "max_absolute_error": 7.565242767333984,
+      "cosine_similarity": 0.15442419052124023
+    },
+    {
+      "converted_node": "conv2d_48",
+      "fp32_reference_node": "conv2d_48",
+      "fp32_reference_includes_batch_norm": false,
+      "tensor_shape": [
+        1,
+        144,
+        1,
+        1
+      ],
+      "mean_absolute_error": 0.9687831401824951,
+      "max_absolute_error": 3.5355372428894043,
+      "cosine_similarity": 0.48642706871032715
+    },
+    {
+      "converted_node": "conv2d_49",
+      "fp32_reference_node": "conv2d_49",
+      "fp32_reference_includes_batch_norm": false,
+      "tensor_shape": [
+        1,
+        576,
+        1,
+        1
+      ],
+      "mean_absolute_error": 0.733265221118927,
+      "max_absolute_error": 3.139169454574585,
+      "cosine_similarity": 0.9714594483375549
+    },
+    {
+      "converted_node": "conv2d_50",
+      "fp32_reference_node": "batch_norm_32",
+      "fp32_reference_includes_batch_norm": true,
+      "tensor_shape": [
+        1,
+        96,
+        7,
+        7
+      ],
+      "mean_absolute_error": 1.2083724737167358,
+      "max_absolute_error": 8.614731788635254,
+      "cosine_similarity": -0.004618702922016382
+    },
+    {
+      "converted_node": "conv2d_51",
+      "fp32_reference_node": "batch_norm_33",
+      "fp32_reference_includes_batch_norm": true,
+      "tensor_shape": [
+        1,
+        576,
+        7,
+        7
+      ],
+      "mean_absolute_error": 2.77435040473938,
+      "max_absolute_error": 18.658878326416016,
+      "cosine_similarity": -0.15378127992153168
+    }
+  ],
+  "limitations": [
+    "Only one validation image was used.",
+    "Converted and FP32 node correspondence has not been fully verified.",
+    "This is not a full validation performance result.",
+    "No root cause has been established."
+  ]
+}

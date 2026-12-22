@@ -1,0 +1,33 @@
+{
+  "evaluation": "matched_fp32_int8_validation",
+  "validation_images": 732,
+  "classes": 21,
+  "preprocessing": "RGB; Resize(224,224); ToTensor; ImageNet normalization",
+  "fp32": {
+    "accuracy": 0.9057377049180327,
+    "macro_precision": 0.9243362922095829,
+    "macro_recall": 0.918462369573704,
+    "macro_f1": 0.9181226945284862,
+    "weighted_f1": 0.904344810679259
+  },
+  "int8": {
+    "accuracy": 0.04371584699453552,
+    "macro_precision": 0.031020697600485182,
+    "macro_recall": 0.07524066939028576,
+    "macro_f1": 0.015532803592505084,
+    "weighted_f1": 0.010171977703174179
+  },
+  "int8_minus_fp32": {
+    "accuracy": -0.8620218579234972,
+    "macro_precision": -0.8933155946090977,
+    "macro_recall": -0.8432217001834182,
+    "macro_f1": -0.9025898909359811,
+    "weighted_f1": -0.8941728329760849
+  },
+  "prediction_agreement": 0.04781420765027322,
+  "prediction_disagreements": 697,
+  "elapsed_seconds": 98.02557253837585,
+  "training_performed": false,
+  "calibration_performed": false,
+  "test_partition_accessed": false
+}
