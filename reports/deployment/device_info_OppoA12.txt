@@ -1,0 +1,20 @@
+=== MODEL/OS/ABI ===
+CPH2083
+9
+28
+OPPO/CPH2083/OP4BFB:9/PPR1.180610.011/1642488389:user/release-keys
+
+arm64-v8a,armeabi-v7a,armeabi
+aarch64
+Features	: fp asimd evtstrm aes pmull sha1 sha2 crc32
+MemTotal:        2854240 kB
+=== FREQS ===
+cpu0: 2301000
+cpu1: 2301000
+cpu2: 2301000
+cpu3: 2301000
+cpu4: 1800000
+cpu5: 1800000
+cpu6: 1800000
+cpu7: 1800000
+ok

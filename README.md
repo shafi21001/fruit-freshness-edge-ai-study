@@ -29,20 +29,16 @@ The study prioritizes dataset integrity, reproducible evaluation, lightweight mo
 | ExecuTorch/XNNPACK export | Completed |
 | INT8 runtime smoke test | Completed |
 | Artifact integrity and size audit | Completed |
-| FP32 versus INT8 accuracy comparison | Completed (NB08: INT8 failure confirmed; **not approved for deployment**) |
-| INT8 quantization failure diagnosis | In progress (NB09 preliminary diagnostic saved; root cause unresolved) |
-| Sealed test evaluation | Pending |
-| Android physical-device benchmarking | Pending |
+| FP32 versus INT8 accuracy comparison | Completed (v2 NB08 failure confirmed; **v3 remediation & unsealed 720-image test evaluation completed in NB13**) |
+| INT8 quantization failure diagnosis | Completed (NB09–NB10 root cause & mixed-precision remediation; v3 consolidated in NB11–NB13) |
+| Sealed test evaluation | Completed on v3 (`720` unique images / `705` groups, NB13; reconciled from v2 `729`) |
+| Android physical-device benchmarking | Completed (3 devices: A059, CPH2605, CPH2083; 1T/2T/4T + 20 `.etdump` traces, NB14) |
 | Android application integration | Pending |
 | Quantitative XAI evaluation | Pending |
 
-**Current deployment artifact:** `mobilenetv3_small_int8_xnnpack.pte`
+**Recommended deployment candidate (v3):** `arm2b_qat_fp32_01_prefused_kd_ep13.pte` (`1,793,492` bytes; `71.03%` smaller than v3 FP32 `.pte` `6,190,932` bytes; `93.33%` test accuracy / `0.9329` Macro-F1 on v3 `720`-image test set).
 
-**Current exported artifact size:** 1,653,204 bytes
-
-**Export file-size reduction relative to FP32:** 77.75%
-
-These deployment results represent successful export and runtime execution verification only. **NB08 subsequently confirmed severe INT8 validation degradation** (accuracy `4.37%` / Macro-F1 `1.55%` vs FP32 `90.57%` / `91.81%`, agreement `35 / 732` = `4.78%`). The INT8 artifact is **not approved for deployment**, and real-device performance claims remain pending.
+**Historical v2 export artifact (superseded, unapproved):** `mobilenetv3_small_int8_xnnpack.pte` (`1,653,204` bytes; `77.75%` smaller than v2 FP32 `.pt2` `7,430,390` bytes). NB08 confirmed severe INT8 validation degradation on v2 (`4.37%` accuracy / `1.55%` Macro-F1 vs FP32 `90.57%` / `91.81%`, agreement `35 / 732` = `4.78%`), which led to the NB10–NB14 remediation and v3 pipeline below.
 
 ## Fruit Categories
 
@@ -239,9 +235,58 @@ A preliminary single-image PT2E layerwise diagnostic (`reports/deployment/diagno
 
 NB09 cell `[173]` performed SHA-256 and file-size hashing only on `test_manifest.csv` for integrity checks; zero test rows were read or evaluated (`test_split_accessed: false`).
 
+### Dataset split history (v2 → v3)
+
+| Partition | v2 Records / Unique / Groups | v3 Records / Unique / Groups | Delta Unique |
+|---|---:|---:|---:|
+| Train | 4,835 / 3,401 / 3,335 | 4,860 / 3,415 / 3,317 | +14 |
+| Validation | 1,038 / 732 / 715 | 1,029 / 727 / 710 | -5 |
+| Test | 1,035 / 729 / 715 | 1,019 / 720 / 705 | -9 |
+| Total | 6,908 / 4,862 / 4,765 | 6,908 / 4,862 / 4,732 | 0 |
+
+**v2 → v3 reconciliation (NB11):** Merging 26 near-duplicate groups (`25` `AFD-DUP` + `CONFIRMED_PAIR_31`) consolidated `15` cross-split groups (`16` unique SHA-256 / `29` records moved: `10` test → train, `5` val → train, `1` train → test), reducing the pre-unsealing test split from `729` (v2) to **`720` unique images / `705` groups (v3)** with `0` cross-split SHA-256, group ID, AFD-DUP, or confirmed-pair leakage. `final_record_split_manifest_v3.csv` SHA-256: `c07be9acd85920a90c88d6e3951e9b7ea4e33e651c6d0aa4bfe76ac53a1ee272`. (The repo currently tracks `final_record_split_manifest_v2.csv` in `reports/audit/`; v3 manifest lives in Drive and is verified in NB11.)
+
+### v3 Baseline, INT8 Remediation & Test Evaluation (NB12–NB13)
+
+- **v3 FP32 baseline (NB12):** early-stopped at epoch 14, best checkpoint epoch `11` (`Val Acc=0.922971`, `Val Macro-F1=0.929556`, `Val Weighted-F1=0.922807`, `Val Loss=0.278647` on `727` val images). Checkpoint `best_validation_macro_f1.pt` (`6,292,607` B) SHA-256: `26d91e284721f9a83eb12e6c5b29019b012ad3ac4bdb0dd6e804fa7f771fef74` (recorded in [reports/deployment/v3_binary_sha256.txt](reports/deployment/v3_binary_sha256.txt)).
+- **v3 unsealed 720-image test results (NB13 cell `[35]`):**
+
+| Model / Export | Test Acc (n=720) | Macro-F1 | Agr. vs FP32 | NLL | ECE |
+|---|---:|---:|---:|---:|---:|
+| FP32 (`.pt2`) | 665/720 (92.36%) | 0.9235 | 1.0000 | 0.1850 | 0.0180 |
+| PTQ Naive (per-tensor w) | 23/720 (3.19%) | 0.0148 | 0.0319 | 3.5551 | 0.1352 |
+| PTQ Naive (per-channel w) | 153/720 (21.25%) | 0.1858 | 0.2208 | 2.8726 | 0.0836 |
+| PTQ `s1` (`0..1`, 0.08% FP32) | 650/720 (90.28%) | 0.9065 | 0.9431 | 0.2334 | 0.0320 |
+| PTQ `s0123` (`0..3`, 0.68% FP32) | 663/720 (92.08%) | 0.9264 | 0.9708 | 0.2038 | 0.0253 |
+| PTQ `0..4` (1.57% FP32) | 662/720 (91.94%) | 0.9210 | 0.9819 | 0.1931 | 0.0177 |
+| Arm 1b (0.00% CE, BN-frozen) | 228/720 (31.67%) | 0.1880 | 0.3194 | 3.3765 | 0.3990 |
+| Arm 2 (0.08% CE, fused) | 668/720 (92.78%) | 0.9317 | 0.9375 | 0.2602 | 0.0492 |
+| **Arm 2b (`qat_s1`, 0.08% KD, prefused)** | **672/720 (93.33%)** | **0.9329** | **0.9556** | **0.1701** | **0.0172** |
+| Arm 2c (`qat_s0123`, 0.68% KD, prefused) | 671/720 (93.19%) | 0.9298 | 0.9694 | 0.1799 | 0.0179 |
+
+### 3-Device Android Benchmarks & `.etdump` Breakdown (NB14)
+
+Canonical tables are synced in [reports/tables/](reports/tables/) (`canonical_results_3dev.{csv,json}`, `etdump_3dev_{summary,op_breakdown,family_ms,family_pct}.csv`), figures in [reports/figures/deployment/](reports/figures/deployment/) (`fig1_3dev_latency.png`, `fig2_cph2605_topology.png`, `fig3_pareto_acc_vs_latency.png`), and hardware metadata/fixture manifest in [reports/deployment/](reports/deployment/).
+
+**Single-thread (`1T`) median latency `p50` (ms) and peak RSS (`VmHWM`, MB):**
+
+| Model | `.pte` (B) | A059 (`SM7635`, Android 17) | CPH2605 (`Dimensity 6020`, `1t_b`) | CPH2083 (`Helio P35`, Android 9) |
+|---|---:|---:|---:|---:|
+| FP32 | 6,190,932 | 4.756 ms (19.37 MB) | 6.463 ms (17.75 MB) | 28.153 ms (16.32 MB) |
+| `arm2b_qat_s1` | 1,793,492 | 2.569 ms (14.01 MB, **1.851x**) | 4.333 ms (11.76 MB, **1.491x**) | 18.928 ms (9.88 MB, **1.487x**) |
+| `arm2c_qat_s0123` | 1,807,956 | 2.743 ms (13.83 MB, 1.734x) | 4.606 ms (11.85 MB, 1.403x) | 20.368 ms (9.89 MB, 1.382x) |
+| `ptq_s1` | 1,740,372 | 2.542 ms (13.93 MB, 1.871x) | 4.288 ms (11.66 MB, 1.507x) | 18.932 ms (9.84 MB, 1.487x) |
+| `ptq_s0123` | 1,758,804 | 2.742 ms (13.86 MB, 1.734x) | 4.538 ms (11.65 MB, 1.424x) | 20.340 ms (9.83 MB, 1.384x) |
+| `ptq_naive_pt` (collapsed) | 1,631,444 | 2.460 ms (13.36 MB, 1.933x) | 3.735 ms (10.49 MB, 1.731x) | 15.431 ms (8.75 MB, 1.824x) |
+
+**`.etdump` profiling (`20` traces via ExecuTorch `1.6.0` `flatc` `24.3.25`):**
+- XNNPACK delegate sub-events per single-run trace: `146` (`fp32`), `164` (`s1`/`s0123`), `166` (`naive`), identical across all 3 devices.
+- `A059` `arm2b_qat_s1` delegate sub-event sum: `2.553` ms (`INT8_compute` `1.607` ms / `62.9%`, `F32_compute` `0.478` ms / `18.7%`, `Untagged_XNN` `0.361` ms / `14.1%`, `Transpose` `0.095` ms / `3.7%`, `Convert/Quant` `0.012` ms / `0.5%`).
+- `etdump_s1_4t` (`n_runs=31` including warmup): `method_raw_med` = `6,843,654.0` ns (`arm2b_qat`) vs `6,755,730.5` ns (`ptq_s1`).
+
 ### Deployment Status
 
-The INT8 ExecuTorch export and runtime smoke test completed, **but NB08 confirmed catastrophic INT8 validation accuracy failure** (`int8_deployment_approved: false`). Root-cause diagnosis, corrected INT8 re-export, final held-out test evaluation, physical Android benchmarking, and application integration remain pending.
+The v3 mixed-precision INT8 remediation, `720`-image test evaluation, 3-device Android latency/memory benchmarking, and `.etdump` kernel-family breakdown are completed. Android application UI integration, energy measurement, and quantitative XAI faithfulness evaluation remain pending.
 
 ## Experiment Integrity
 
@@ -258,19 +303,13 @@ This confirms that the fingerprinted artifacts matched the evidence manifest at 
 
 ## Planned and Pending Work
 
-1. Resolve INT8 quantization/export accuracy collapse diagnosed preliminarily in NB09 (`converted_model_training_flag: true`, `conv2d_4` divergence)
-2. Re-export verified INT8 artifact and repeat matched FP32 versus INT8 validation comparison
-3. Quantization accuracy degradation and per-class comparison on corrected artifact
-4. Final evaluation protocol review before opening the sealed test partition
-5. Final independent test-set evaluation
-6. Physical Android-device latency benchmarking
-7. Peak memory and energy measurements where feasible
-8. Android application integration
-9. Quantitative explainability faithfulness and consistency analysis
-10. Comparison with an additional explainability method
-11. Final research reporting and artifact documentation
+1. Android application integration using the verified v3 `arm2b_qat_s1` `.pte` artifact
+2. Energy consumption measurements where feasible
+3. Quantitative explainability faithfulness and consistency analysis
+4. Comparison with an additional explainability method
+5. Final research reporting and artifact documentation
 
-The held-out test partition remains sealed and has not been accessed.
+The v3 test partition (`720` unique images / `705` groups) was unsealed and evaluated once in NB13 after consolidating v2 → v3 near-duplicate leakage in NB11.
 
 ## Research Limitations
 

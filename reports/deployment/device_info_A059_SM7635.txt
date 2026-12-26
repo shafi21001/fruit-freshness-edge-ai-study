@@ -1,0 +1,19 @@
+=== MODEL/OS/ABI ===
+A059
+17
+37
+Nothing/AsteroidsIND/Asteroids:17/CQ2A.260522.002-CP2A.260605.016/2612091815:user/release-keys
+SM7635
+aarch64
+8
+Features	: fp asimd evtstrm aes pmull sha1 sha2 crc32 atomics fphp asimdhp cpuid asimdrdm jscvt fcma lrcpc dcpop sha3 sm3 sm4 asimddp sha512 asimdfhm dit uscat ilrcpc flagm sb paca pacg dcpodp flagm2 frint i8mm bf16 dgh bti ecv afp
+MemTotal:        7607080 kB
+=== FREQS ===
+cpu0: 1804800
+cpu1: 1804800
+cpu2: 1804800
+cpu3: 1804800
+cpu4: 2400000
+cpu5: 2400000
+cpu6: 2400000
+cpu7: 2496000

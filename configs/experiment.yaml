@@ -1,8 +1,8 @@
 project:
   name: fruit-freshness-edge-ai-study
-  version: 0.4.0
+  version: 0.5.0
   task: multi-fruit-quality-classification
-  status: nb08_int8_validation_failure_confirmed_diagnosis_in_progress
+  status: v3_nb14_3dev_benchmark_and_etdump_completed
 
 reproducibility:
   random_seed: 20261119
@@ -13,8 +13,9 @@ reproducibility:
     train: 0.70
     validation: 0.15
     test: 0.15
-  test_split_sealed: true
-  test_split_accessed: false
+  test_split_sealed: false
+  test_split_accessed: true
+  test_split_note: "v2 (729 unique) remained sealed through NB12; consolidated to v3 (720 unique / 705 groups) in NB11 and evaluated once in NB13"
 
 data:
   dataset_id: two_reconciled_fruit_grade_datasets
@@ -42,6 +43,26 @@ data:
       unique_images: 729
       groups: 715
 
+  splits_v3_authoritative:
+    manifest_name: final_record_split_manifest_v3.csv
+    manifest_sha256: c07be9acd85920a90c88d6e3951e9b7ea4e33e651c6d0aa4bfe76ac53a1ee272
+    total_records: 6908
+    unique_sha256_images: 4862
+    duplicate_aware_groups: 4732
+    note: "NB11 merged 26 near-duplicate groups (25 AFD-DUP + CONFIRMED_PAIR_31) and consolidated 15 cross-split groups (16 unique SHA-256 / 29 records moved); zero cross-split leakage."
+    train:
+      records: 4860
+      unique_images: 3415
+      groups: 3317
+    validation:
+      records: 1029
+      unique_images: 727
+      groups: 710
+    test:
+      records: 1019
+      unique_images: 720
+      groups: 705
+
 models:
   baseline:
     architecture: mobilenet_v3_small
@@ -49,6 +70,14 @@ models:
     num_classes: 21
     trainable_parameters: 1539381
     precision: FP32
+    v3_best_checkpoint_epoch: 11
+    v3_completed_epoch: 14
+    v3_val_accuracy: 0.922971
+    v3_val_macro_f1: 0.929556
+    v3_val_weighted_f1: 0.922807
+    v3_val_loss: 0.278647
+    v3_best_checkpoint_size_bytes: 6292607
+    v3_best_checkpoint_sha256: 26d91e284721f9a83eb12e6c5b29019b012ad3ac4bdb0dd6e804fa7f771fef74
 
 training:
   status: completed
@@ -140,11 +169,45 @@ quantization:
     test_split_accessed: false
 
 deployment:
-  status: executorch_int8_export_and_runtime_smoke_test_completed
-  target_1: Nothing Phone 3a
-  target_2: Android smartphone with Dimensity 810
+  status: v3_3dev_android_benchmark_and_etdump_completed
+  target_1: A059 (SM7635, Android 17, 8 GB)
+  target_2: CPH2605 (Dimensity 6020)
+  target_3: CPH2083 (Oppo A12, Helio P35, Android 9, 3 GB)
   export_format: executorch_pte
   backend: xnnpack
+  parity_fixture_zip_sha256: 2f0e612b0856e15b336837e5942b4d5eb6ab591620a9d601b4ca852921e6b0f9
+  v3_recommended_candidate:
+    name: arm2b_qat_fp32_01_prefused_kd_ep13
+    pte_bytes: 1793492
+    test_accuracy_720: 0.9333
+    test_macro_f1_720: 0.9329
+    test_nll_720: 0.1701
+    test_ece_720: 0.0172
+    a059_1t_p50_ms: 2.56932
+    a059_1t_vmhwm_mb: 14.0117
+    cph2605_1t_p50_ms: 4.33319
+    cph2605_1t_vmhwm_mb: 11.7617
+    cph2083_1t_p50_ms: 18.9275
+    cph2083_1t_vmhwm_mb: 9.8828
+  v3_fp32_reference:
+    name: mobilenetv3_small_fp32_xnnpack_v3
+    pte_bytes: 6190932
+    test_accuracy_720: 0.9236
+    test_macro_f1_720: 0.9235
+    a059_1t_p50_ms: 4.75602
+    cph2605_1t_p50_ms: 6.4625
+    cph2083_1t_p50_ms: 28.15265
+  canonical_tables:
+    - reports/tables/canonical_results_3dev.csv
+    - reports/tables/canonical_results_3dev.json
+    - reports/tables/etdump_3dev_summary.csv
+    - reports/tables/etdump_3dev_op_breakdown.csv
+    - reports/tables/etdump_3dev_family_ms.csv
+    - reports/tables/etdump_3dev_family_pct.csv
+  figures:
+    - reports/figures/deployment/fig1_3dev_latency.png
+    - reports/figures/deployment/fig2_cph2605_topology.png
+    - reports/figures/deployment/fig3_pareto_acc_vs_latency.png
   fp32_export:
     filename: baseline_fp32_exported_program.pt2
     size_bytes: 7430390
@@ -158,17 +221,20 @@ deployment:
       - 21
     output_finite: true
   export_size_reduction_percent: 77.75
-  physical_device_latency_benchmark: pending
-  memory_benchmark: pending
+  physical_device_latency_benchmark: completed_3_devices_nb14
+  memory_benchmark: completed_vmhwm_3_devices_nb14
+  etdump_breakdown: completed_20_traces_executorch_1_6_0
   energy_benchmark: pending
   android_app_integration: pending
 
 evaluation:
-  status: nb08_int8_failure_confirmed_diagnosis_in_progress_test_pending
-  test_split_sealed: true
-  test_split_accessed: false
-  fp32_int8_accuracy_comparison: completed_nb08_failure_confirmed
-  independent_test_evaluation: pending
+  status: v3_test_720_and_3dev_benchmark_completed
+  test_split_sealed: false
+  test_split_accessed: true
+  test_images_evaluated: 720
+  test_groups_evaluated: 705
+  fp32_int8_accuracy_comparison: completed_v2_and_v3
+  independent_test_evaluation: completed_nb13_v3_720
   metrics:
     - accuracy
     - macro_precision

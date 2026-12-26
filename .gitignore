@@ -230,6 +230,7 @@ __marimo__/
 data/raw/
 data/interim/
 data/processed/
+datasets/
 
 # Dataset archives
 *.zip
@@ -252,6 +253,7 @@ data/processed/
 *.pb
 *.pt2
 *.pte
+*.etdump
 
 # Raw array dumps (e.g., Grad-CAM heatmaps)
 *.npy
